@@ -1,0 +1,73 @@
+/**********************************************
+Creation De La Base De Donnée ET Les Tableaux 
+**********************************************/
+
+/* 1 - La Base De Donnée */
+
+CREATE DATABASE coachPro;
+USE coachPro;
+
+/* 2- Les Tableaux */
+
+create table users(
+    id int AUTO_INCREMENT primary key,
+    nom varchar(50) not null,
+    prenom varchar(50) not null ,
+    email varchar(100) not null UNIQUE,
+    password varchar(255) not null,
+    role ENUM('sportif','coach') NOT NULL,
+    cree_a datetime DEFAULT CURRENT_TIMESTAMP
+);
+
+create table coach_profile(
+    id int AUTO_INCREMENT primary key,
+    biographie text ,
+    experience int not null,
+    certification text,
+    photo varchar(255),
+    user_id int not null,
+    constraint fk_users FOREIGN key (user_id) references users(id) on delete cascade
+);
+
+create table sports(
+    id int AUTO_INCREMENT primary key ,
+    sport_nom varchar(50) not null unique
+);
+
+create table coach_sports(
+    id int AUTO_INCREMENT primary key,
+    coach_id int not null,
+    sport_id int not null,
+    constraint fk_coach1 foreign key (coach_id) references users (id),
+    constraint fk_sport1 foreign key (sport_id) references sports (id),
+    UNIQUE(coach_id,sport_id)
+);
+
+create table disponibilites(
+    id int auto_increment primary key,
+    coach_id int not null,
+    heure_debut time not null ,
+    heure_fin time not null,
+    date date not null,
+    status enum ('libre','reserve') DEFAULT 'libre',
+    constraint fk_dispo foreign key (coach_id) references users(id),
+    UNIQUE(coach_id, date, heure_debut, heure_fin)
+);
+
+create table reservations(
+    id int AUTO_INCREMENT PRIMARY KEY,
+    sportif_id INT NOT NULL,
+    coach_id INT NOT NULL,
+    availability_id INT NOT NULL,
+    status ENUM('en_attente', 'acceptee', 'refusee', 'annulee') DEFAULT 'en_attente',
+    cree_a datetime default CURRENT_TIMESTAMP,
+    constraint fk_res_sport foreign key (sportif_id) references users(id),
+    constraint fk_res_coach foreign key (coach_id) references users(id),
+    constraint fk_res_dispo foreign key (availability_id) references disponibilites(id),
+    unique(sportif_id,coach_id,availability_id)
+);
+
+
+
+
+
