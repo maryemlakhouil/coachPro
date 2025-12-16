@@ -67,6 +67,9 @@ create table reservations(
     unique(sportif_id,coach_id,availability_id)
 );
 
+/*************************
+    Insertion De Données 
+*************************/
 
 
 
