@@ -71,6 +71,10 @@ create table reservations(
     Insertion De Données 
 *************************/
 /* 1 - users */
+
+insert into users(nom,prenom,email,password,role,cree_a) values('samir','asaad','samir@gmail.com','1234567','coach','2025-11-12');
+insert into users(nom,prenom,email,password,role,cree_a) values('banani','sanae','banani@gmail.com','00000000','sportif','2025-11-12');
+
 /* 2 - coach_profile */
 /* 3 - sports */
 /* 4 - coach_sports*/

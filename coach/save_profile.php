@@ -16,16 +16,16 @@ move_uploaded_file(
 
 //telecharger certification
 
-$cert_ext = pathinfo($_FILES['certification']['name'], PATHINFO_EXTENSION);
+$cert_ext = pathinfo($_FILES['certificat']['name'], PATHINFO_EXTENSION);
 $certification = "certification_" . $user_id . "." . $cert_ext;
 
 move_uploaded_file(
-    $_FILES['certification']['tmp_name'],
+    $_FILES['certificat']['tmp_name'],
     "../uploads/certificats/" . $certification
 );
 
 // inserer coach 
-$sql = "INSERT INTO coach_profiles (user_id, photo, certification, bio)
+$sql = "INSERT INTO coach_profiles (user_id, photo, certification, biographie)
         VALUES (?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($conn, $sql);
@@ -35,14 +35,13 @@ mysqli_stmt_bind_param(
     $user_id,
     $photo,
     $certification,
-    $_POST['bio']
+    $_POST['biographie']
 );
 
 mysqli_stmt_execute($stmt);
 
-/* =======================
-   SPORTS DU COACH
-======================= */
+/* sports de coach */
+
 foreach ($_POST['sports'] as $sport_id) {
     $sql = "INSERT INTO coach_sports (coach_id, sport_id)
             VALUES (?, ?)";
@@ -52,8 +51,6 @@ foreach ($_POST['sports'] as $sport_id) {
     mysqli_stmt_execute($stmt);
 }
 
-/* =======================
-   REDIRECTION
-======================= */
 header("Location: ../coach/dashbord.php");
 exit;
+?>
