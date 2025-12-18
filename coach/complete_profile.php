@@ -18,6 +18,7 @@ $sports = mysqli_query($conn, "SELECT * FROM sports");
         <title>Compléter profil coach</title>
         <script src="https://cdn.tailwindcss.com"></script>
     </head>
+    
     <body class="bg-gray-100 flex justify-center items-center min-h-screen">
 
         <form action="save_profile.php" method="POST" enctype="multipart/form-data"
