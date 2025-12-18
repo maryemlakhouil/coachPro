@@ -72,6 +72,14 @@ create table reservations(
 *************************/
 
 
+/***************************
+    Recuperation De Données
+****************************/ 
+
+select * from sports;
+
+
+
 
 
 
