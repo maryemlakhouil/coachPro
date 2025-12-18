@@ -53,15 +53,14 @@ session_start();
             
             <!-- Logo -->
             <div class="flex items-center gap-3">
-            <i class="fas fa-dumbbell text-3xl gradient-text"></i>
             <span class="text-2xl font-bold gradient-text">CoachPro</span>
             </div>
 
             <!-- Menu Desktop -->
             <div class="hidden md:flex items-center gap-8">
             <a href="#accueil" class="text-gray-700 hover:text-purple-600">Accueil</a>
-            <a href="../sportif/dashbord.php" class="text-gray-700 hover:text-purple-600">Sportifs</a>
-            <a href="../coach/dashbord.php" class="text-gray-700 hover:text-purple-600">Coachs</a>
+            <a href="./sportif/dashbord.php" class="text-gray-700 hover:text-purple-600">Sportifs</a>
+            <a href="./coach/dashbord.php" class="text-gray-700 hover:text-purple-600">Coachs</a>
 
            <?php if (!isset($_SESSION['user_id'])): ?>
                 <a href="auth/login.php" class="text-purple-600 font-medium">Connexion</a>
@@ -90,7 +89,7 @@ session_start();
             </p>
 
             <div class="flex gap-4">
-                <a href="register.php" class="gradient-bg text-white px-8 py-4 rounded-lg font-semibold">
+                <a href="auth/register.php" class="gradient-bg text-white px-8 py-4 rounded-lg font-semibold">
                 Commencer
                 </a>
                 <a href="#coachs" class="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-lg">
@@ -107,6 +106,7 @@ session_start();
     </section>
 
     <!--  SPORTS  -->
+      
     <section id="sports" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <h2 class="text-4xl font-bold mb-12">Disciplines disponibles</h2>
@@ -144,7 +144,19 @@ session_start();
             </div>
         </div>
 
-        <!-- Tu peux dupliquer dynamiquement plus tard -->
+        <div class="bg-white rounded-2xl shadow card-hover overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"
+                class="h-64 w-full object-cover">
+            <div class="p-6">
+            <h3 class="font-bold text-xl">Mohamed Alami</h3>
+            <p class="text-purple-600">Football & Fitness</p>
+            <button class="mt-4 w-full gradient-bg text-white py-3 rounded-lg">
+                Réserver
+            </button>
+            </div>
+        </div>
+
+        <!-- dupliquer dynamiquement -->
         </div>
     </div>
     </section>
