@@ -41,9 +41,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             );
 
             if (mysqli_stmt_execute($stmt)) {
-                $success = "Inscription réussie. Vous pouvez vous connecter.";
-            } else {
-                $error = "Erreur lors de l'inscription essayer";
+
+                $user_id = mysqli_insert_id($conn);
+
+                $_SESSION['user_id'] = $user_id;
+                $_SESSION['role'] = $role;
+
+                // Rediriction vers page complete Profile
+                
+                if ($role === 'coach') {
+                    header("Location: ../coach/complete_profile.php");
+                } else {
+                    header("Location: ../index.php");
+                }
+                exit;
             }
         }
     }

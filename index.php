@@ -106,7 +106,7 @@ session_start();
     </section>
 
     <!--  SPORTS  -->
-      
+
     <section id="sports" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-6 text-center">
             <h2 class="text-4xl font-bold mb-12">Disciplines disponibles</h2>
@@ -125,7 +125,7 @@ session_start();
         </div>
     </section>
 
-    <!-- COACHS -->
+    <!--  Partie des coaches -->
     <section id="coachs" class="py-20 bg-gray-100">
     <div class="max-w-7xl mx-auto px-6">
         <h2 class="text-4xl font-bold text-center mb-12">Nos coachs</h2>
