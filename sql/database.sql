@@ -70,7 +70,12 @@ create table reservations(
 /*************************
     Insertion De Données 
 *************************/
-
+/* 1 - users */
+/* 2 - coach_profile */
+/* 3 - sports */
+/* 4 - coach_sports*/
+/* 5 - disponibilies*/
+/* 6 - reservations*/
 
 /***************************
     Recuperation De Données
