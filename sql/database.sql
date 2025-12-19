@@ -84,8 +84,26 @@ insert into users(nom,prenom,email,password,role,cree_a) values('banani','sanae'
 /***************************
     Recuperation De Données
 ****************************/ 
-
+select * from users;
 select * from sports;
+select * from coach_profile where id =1 ;
+select * from coach_sports;
+select * from disponibilites;
+select * from reservations;
+
+/***************************
+ Modifier Les Donnes 
+****************************/ 
+
+update reservations
+    set status ='accepte'
+    where id=1 and coach_id = 2;
+
+update coach_profile 
+    set biographie ='jai passe 4 années a la salle fetness',experience='4'
+    where user_id =8 ;
+
+
 
 
 

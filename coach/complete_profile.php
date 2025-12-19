@@ -26,33 +26,45 @@ if (mysqli_num_rows($res) > 0) {
 // Traitement du formulaire
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $bio = trim($_POST['biographie']);
+    $bio = trim($_POST['biographie']?? '');
     $experience = (int) $_POST['experience'];
     $sports = $_POST['sports'] ?? [];
 
-    if (empty($bio) || empty($experience) || empty($sports)) {
+    if ($bio ===''|| $experience<=0 || count($sports)===0) {
         $error = "Tous les champs sont obligatoires";
     } else {
 
-        // Photo (URL simple)
+        // Photo (URL)
         $photo = trim($_POST['photo']);
+        
+        // Certificat upload
+        $certificat_name = $_FILES['certificat']['name'];
+        $tmp_name = $_FILES['certificat']['tmp_name'];
 
-        // Certificat (URL simple)
-        $certificat = trim($_POST['certificat']);
+        if (empty($certificat_name)) {
+            $error = "Le certificat est obligatoire";
+        } else {
 
-        // Insert profil coach
-        $sql = "INSERT INTO coach_profile (user_id, biographie, experience, certification, photo)
-                VALUES (?, ?, ?, ?, ?)";
+        // Déplacer le fichier
+        move_uploaded_file(
+            $tmp_name,
+            "../uploads/certificats/" . $certificat_name
+        );
+        
+            // Insert profil coach
+        $sql = "INSERT INTO coach_profile 
+            (user_id, biographie, experience, certification, photo)
+            VALUES (?, ?, ?, ?, ?)";
 
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "isiss",
             $user_id,
             $bio,
             $experience,
-            $certificat,
+            $certificat_name,
             $photo
         );
-
+      
         if (mysqli_stmt_execute($stmt)) {
 
             // Insert sports
@@ -67,14 +79,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             header("Location: dashbord.php");
             exit;
-
         } else {
             $error = "Erreur lors de la création du profil";
         }
     }
 }
+}
+
 ?>
 
+<!-- La partie front End -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -96,44 +110,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?= htmlspecialchars($error) ?>
         </div>
     <?php endif; ?>
+        <form method="POST" enctype="multipart/form-data" class="space-y-4">
 
-    <form method="POST" class="space-y-4">
+    <textarea name="biographie" placeholder="Biographie"
+    class="w-full border p-3 rounded-lg"></textarea>
 
-        <textarea name="biographie" placeholder="Biographie"
-        class="w-full border p-3 rounded-lg" rows="4"></textarea>
+    <input type="number" name="experience"
+    placeholder="Années d'expérience"
+    class="w-full border p-3 rounded-lg">
 
-        <input type="number" name="experience" min="0"
-        placeholder="Années d'expérience"
-        class="w-full border p-3 rounded-lg">
+    <!-- Photo URL -->
+    <input type="text" name="photo"
+    placeholder="URL de la photo"
+    class="w-full border p-3 rounded-lg">
 
-        <input type="text" name="photo"
-        placeholder="URL de la photo"
-        class="w-full border p-3 rounded-lg">
+    <!-- Certificat upload -->
+    <input type="file" name="certificat"
+    accept=".pdf,.jpg,.png"
+    class="w-full border p-3 rounded-lg">
 
-        <input type="text" name="certificat"
-        placeholder="URL du certificat"
-        class="w-full border p-3 rounded-lg">
+    <div>
+    <p class="font-semibold mb-2">Disciplines sportives</p>
 
-        <div>
-            <p class="font-medium mb-2">Disciplines sportives</p>
-            <div class="grid grid-cols-2 gap-2">
-                <?php
-                $sports = mysqli_query($conn, "SELECT * FROM sports");
-                while ($sport = mysqli_fetch_assoc($sports)):
-                ?>
-                <label class="flex items-center gap-2">
-                    <input type="checkbox" name="sports[]" value="<?= $sport['id'] ?>">
-                    <?= htmlspecialchars($sport['sport_nom']) ?>
-                </label>
-                <?php endwhile; ?>
-            </div>
-        </div>
+    <label class="flex items-center gap-2">
+        <input type="checkbox" name="sports[]" value="1">
+        Football
+    </label>
 
-        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold">
-            Enregistrer le profil
-        </button>
+    <label class="flex items-center gap-2">
+        <input type="checkbox" name="sports[]" value="2">
+        Tennis
+    </label>
 
-    </form>
+    <label class="flex items-center gap-2">
+        <input type="checkbox" name="sports[]" value="3">
+        Natation
+    </label>
+</div>
+
+
+    <button class="w-full bg-purple-600 text-white py-3 rounded-lg">
+        Enregistrer
+    </button>
+</form>
+
 
 </div>
 

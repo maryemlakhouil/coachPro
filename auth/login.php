@@ -79,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <form method="POST">
                     <div class="mb-4">
                         <label class="block mb-1 font-medium">Email</label>
-                        <input type="email" name="email" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        <input type="email" name="email" class="w-full border rounded-lg px-4 py-2" required>
                     </div>
 
                     <div class="mb-6">
