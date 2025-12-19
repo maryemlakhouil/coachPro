@@ -120,9 +120,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     class="w-full border p-3 rounded-lg">
 
     <!-- Photo URL -->
-    <input type="text" name="photo"
-    placeholder="URL de la photo"
-    class="w-full border p-3 rounded-lg">
+    <input
+        type="text"
+        name="photo"
+        id="photo"
+        placeholder="URL de la photo"
+        class="w-full border p-3 rounded-lg"
+        oninput="previewPhoto()"
+    >
+
+    <!-- Aperçu de la photo -->
+    <img
+        id="photoPreview"
+        src="https://via.placeholder.com/150"
+        alt="Aperçu photo"
+        class="w-32 h-32 object-cover rounded-full mx-auto mt-4 border"
+    >
 
     <!-- Certificat upload -->
     <input type="file" name="certificat"
@@ -156,6 +169,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 </div>
+<script>
+function previewPhoto() {
+    const url = document.getElementById('photo').value;
+    const img = document.getElementById('photoPreview');
+
+    if (url.trim() !== "") {
+        img.src = url;
+    } else {
+        img.src = "https://via.placeholder.com/150";
+    }
+
+    img.onerror = () => {
+        img.src = "https://via.placeholder.com/150";
+    };
+}
+</script>
+
 
 </body>
 </html>

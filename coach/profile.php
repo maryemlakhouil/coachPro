@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $biographie = trim($_POST['biographie']);
     $experience = (int) $_POST['experience'];
     $photo = trim($_POST['photo']);
+
     $sports = $_POST['sports'] ?? [];
 
     if ($biographie === "" || $experience <= 0 || empty($sports)) {
@@ -95,82 +96,93 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Mon Profil Coach</title>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <head>
+    <meta charset="UTF-8">
+    <title>Mon Profil Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    </head>
 
-<body class="bg-gray-100 min-h-screen">
+    <body class="bg-gray-100 min-h-screen">
 
-<div class="max-w-3xl mx-auto py-10 px-6">
+        <div class="max-w-3xl mx-auto py-10 px-6">
 
-    <h1 class="text-3xl font-bold text-purple-600 mb-6 text-center">
-        Modifier mon profil
-    </h1>
+            <h1 class="text-3xl font-bold text-purple-600 mb-6 text-center">
+                Modifier Mon Profil
+            </h1>
 
-    <?php if ($error): ?>
-        <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
-            <?= htmlspecialchars($error) ?>
+            <?php if ($error): ?>
+                <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
+                    <?= htmlspecialchars($error) ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($success): ?>
+                <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
+                    <?= htmlspecialchars($success) ?>
+                </div>
+            <?php endif; ?>
+
+            <form method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded-xl shadow space-y-4">
+
+                <label class="block font-semibold text-[#360185]">Biographie</label>
+                <textarea name="biographie" class="w-full border p-3 rounded-lg" rows="4">
+                    <?= htmlspecialchars($profile['biographie']) ?>
+                </textarea>
+
+                <label class="block font-semibold text-[#360185]">Années d'expérience</label>
+                <input type="number" name="experience" value="<?= $profile['experience'] ?>" class="w-full border p-3 rounded-lg">
+
+                <label class="block font-semibold text-[#360185]">Photo (URL)</label>
+                <input type="text" id="photo" name="photo" oninput="previewPhoto()" value="<?= htmlspecialchars($profile['photo']) ?>" class="w-full border p-3 rounded-lg">
+                <img id="photoPreview" src="https://via.placeholder.com/150" alt="Aperçu photo" class="w-32 h-32 object-cover rounded-full mx-auto mt-4 border">
+                
+                <label class="block font-semibold text-[#360185]">Certificat (PDF || Image)</label>
+                <input type="file" name="certificat" accept=".pdf,.jpg,.png" class="w-full border p-3 rounded-lg">
+
+                <label class="block font-semibold mt-4 text-[#360185]">Disciplines sportives</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <?php
+                    $sports = mysqli_query($conn, "SELECT * FROM sports");
+                    while ($sport = mysqli_fetch_assoc($sports)):
+                    ?>
+                    <label class="flex items-center gap-2 text-[#360185]">
+                        <input type="checkbox"
+                            name="sports[]"
+                            value="<?= $sport['id'] ?>"
+                            <?= in_array($sport['id'], $sportsCoach) ? 'checked' : '' ?>>
+                        <?= htmlspecialchars($sport['sport_nom']) ?>
+                    </label>
+                    <?php endwhile; ?>
+                </div>
+
+                <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold mt-6">
+                    Enregistrer les modifications
+                </button>
+
+                <a href="dashbord.php"
+                class="block text-center text-gray-500 hover:text-purple-600 mt-2">
+                    Retour au dashboard
+                </a>
+
+            </form>
+
         </div>
-    <?php endif; ?>
+        <script>
+            function previewPhoto() {
+                const url = document.getElementById('photo').value;
+                const img = document.getElementById('photoPreview');
 
-    <?php if ($success): ?>
-        <div class="bg-green-100 text-green-700 p-3 rounded mb-4">
-            <?= htmlspecialchars($success) ?>
-        </div>
-    <?php endif; ?>
+                if (url.trim() !== "") {
+                    img.src = url;
+                } else {
+                    img.src = "https://via.placeholder.com/150";
+                }
 
-    <form method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded-xl shadow space-y-4">
-
-        <label class="block font-semibold">Biographie</label>
-        <textarea name="biographie"
-            class="w-full border p-3 rounded-lg"
-            rows="4"><?= htmlspecialchars($profile['biographie']) ?></textarea>
-
-        <label class="block font-semibold">Années d’expérience</label>
-        <input type="number" name="experience"
-            value="<?= $profile['experience'] ?>"
-            class="w-full border p-3 rounded-lg">
-
-        <label class="block font-semibold">Photo (URL)</label>
-        <input type="text" name="photo"
-            value="<?= htmlspecialchars($profile['photo']) ?>"
-            class="w-full border p-3 rounded-lg">
-
-        <label class="block font-semibold">Certificat (PDF / Image)</label>
-        <input type="file" name="certificat"
-            accept=".pdf,.jpg,.png"
-            class="w-full border p-3 rounded-lg">
-
-        <label class="block font-semibold mt-4">Disciplines sportives</label>
-        <div class="grid grid-cols-2 gap-2">
-            <?php
-            $sports = mysqli_query($conn, "SELECT * FROM sports");
-            while ($sport = mysqli_fetch_assoc($sports)):
-            ?>
-            <label class="flex items-center gap-2">
-                <input type="checkbox"
-                    name="sports[]"
-                    value="<?= $sport['id'] ?>"
-                    <?= in_array($sport['id'], $sportsCoach) ? 'checked' : '' ?>>
-                <?= htmlspecialchars($sport['sport_nom']) ?>
-            </label>
-            <?php endwhile; ?>
-        </div>
-
-        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold mt-6">
-            Enregistrer les modifications
-        </button>
-
-        <a href="dashbord.php"
-           class="block text-center text-gray-500 hover:text-purple-600 mt-2">
-            Retour au dashboard
-        </a>
-
-    </form>
-
-</div>
+                img.onerror = () => {
+                    img.src = "https://via.placeholder.com/150";
+                };
+            }
+</script>
 
 </body>
 </html>

@@ -76,7 +76,15 @@ insert into users(nom,prenom,email,password,role,cree_a) values('samir','asaad',
 insert into users(nom,prenom,email,password,role,cree_a) values('banani','sanae','banani@gmail.com','00000000','sportif','2025-11-12');
 
 /* 2 - coach_profile */
+
 /* 3 - sports */
+INSERT INTO sports (sport_nom) VALUES ('Football'),
+                                      ('Fitness'),
+                                      ('Natation'),
+                                       ('Tennis'),
+                                       ('Boxe'),
+                                        ('Athlétisme');
+
 /* 4 - coach_sports*/
 /* 5 - disponibilies*/
 /* 6 - reservations*/
