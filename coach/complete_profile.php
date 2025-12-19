@@ -91,11 +91,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!-- La partie front End -->
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>Compléter Profil Coach</title>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>Compléter Profil Coach</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
 
 <body class="bg-gray-100 min-h-screen flex items-center justify-center">
 
