@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <label class="block font-semibold text-[#360185]">Photo (URL)</label>
                 <input type="text" id="photo" name="photo" oninput="previewPhoto()" value="<?= htmlspecialchars($profile['photo']) ?>" class="w-full border p-3 rounded-lg">
-                <img id="photoPreview" src="https://via.placeholder.com/150" alt="Aperçu photo" class="w-32 h-32 object-cover rounded-full mx-auto mt-4 border">
+                <img id="photoPreview" src="../images/profile.jpg" alt="Aperçu photo" class="w-32 h-32 object-cover rounded-full mx-auto mt-4 border">
                 
                 <label class="block font-semibold text-[#360185]">Certificat (PDF || Image)</label>
                 <input type="file" name="certificat" accept=".pdf,.jpg,.png" class="w-full border p-3 rounded-lg">
@@ -175,11 +175,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (url.trim() !== "") {
                     img.src = url;
                 } else {
-                    img.src = "https://via.placeholder.com/150";
+                    img.src = "../images/profile.jpg";
                 }
 
                 img.onerror = () => {
-                    img.src = "https://via.placeholder.com/150";
+                    img.src = "../images/profile.jpg";
                 };
             }
 </script>
