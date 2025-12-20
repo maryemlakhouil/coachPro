@@ -70,24 +70,35 @@ create table reservations(
 /*************************
     Insertion De Données 
 *************************/
+
 /* 1 - users */
-
-insert into users(nom,prenom,email,password,role,cree_a) values('samir','asaad','samir@gmail.com','1234567','coach','2025-11-12');
+insert into users(nom,prenom,email,password,role,cree_a) values('samira','asaad','samir@gmail.com','1234567','coach','2025-11-12');
 insert into users(nom,prenom,email,password,role,cree_a) values('banani','sanae','banani@gmail.com','00000000','sportif','2025-11-12');
+insert into users (nom, prenom, email, password, role,cree_a) values('Samir', 'Asaad', 'samir@gmail.com', '1234567', 'coach','2025-10-12'),
+                                                             
 
-/* 2 - coach_profile */
+/* 2 - coach_profile : user_id doit être un coach*/
+insert into coach_profile (biographie, experience, certification, photo, user_id)values ('Coach sportif certifié, spécialisé en fitness et football',5,'certificat_fitness.pdf','https://via.placeholder.com/150',1);
 
 /* 3 - sports */
 INSERT INTO sports (sport_nom) VALUES ('Football'),
                                       ('Fitness'),
                                       ('Natation'),
-                                       ('Tennis'),
-                                       ('Boxe'),
-                                        ('Athlétisme');
+                                      ('Tennis'),
+                                      ('Boxe'),
+                                      ('Athlétisme');
 
-/* 4 - coach_sports*/
+/* 4 - coach_sports : Lier le coach aux sports existants*/
+INSERT INTO coach_sports (coach_id, sport_id) VALUES(1, 1), 
+                                                    (1, 2); 
+
+
 /* 5 - disponibilies*/
+INSERT INTO disponibilites (coach_id, heure_debut, heure_fin, date) VALUES (1, '10:00:00', '11:00:00', '2025-12-20'),
+                                                                            (1, '15:00:00', '16:00:00', '2025-12-21');
+
 /* 6 - reservations*/
+insert  reservations (sportif_id, coach_id, availability_id, status) VALUES (2, 1, 1, 'en_attente');
 
 /***************************
     Recuperation De Données
@@ -111,7 +122,46 @@ update coach_profile
     set biographie ='jai passe 4 années a la salle fetness',experience='4'
     where user_id =8 ;
 
+UPDATE disponibilites
+SET status = 'reserve'
+WHERE id = 1;
 
+-- Voir les coachs
+
+SELECT * FROM users WHERE role = 'coach';
+
+-- Profil coach
+
+SELECT * FROM coach_profile WHERE user_id = 1;
+
+-- Sports du coach
+SELECT s.sport_nom
+FROM coach_sports cs
+JOIN sports s ON cs.sport_id = s.id
+WHERE cs.coach_id = 1;
+
+-- Réservations du coach
+SELECT * FROM reservations WHERE coach_id = 1;
+
+-- Réservations du sportif
+SELECT * FROM reservations WHERE sportif_id = 2;
+
+SELECT id, date, heure_debut, heure_fin
+FROM disponibilites
+WHERE coach_id = ?
+AND status = 'libre'
+AND date >= CURDATE()
+ORDER BY date, heure_debut;
+
+/*************************
+    DELETE les Donnes 
+*************************/
+delete from users ;
+delete from coach_profile;
+delete from sports;
+delete from coach_sports;
+delete from disponibilites;
+delete from reservations;
 
 
 

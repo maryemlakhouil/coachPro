@@ -109,8 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
             <?= htmlspecialchars($error) ?>
         </div>
-    <?php endif; ?>
-        <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    <?php endif; ?> 
+    
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
 
     <textarea name="biographie" placeholder="Biographie"
     class="w-full border p-3 rounded-lg"></textarea>

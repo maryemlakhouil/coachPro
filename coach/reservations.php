@@ -2,7 +2,7 @@
 require_once "../includes/config.php";
 require_once "../auth/auth_check.php";
 
-// Sécurité coach
+// Sécurité : uniquement coach
 if ($_SESSION['role'] !== 'coach') {
     header("Location: ../index.php");
     exit;
@@ -10,31 +10,62 @@ if ($_SESSION['role'] !== 'coach') {
 
 $coach_id = $_SESSION['user_id'];
 
+// =====================
 // ACTION : accepter / refuser
-
+// =====================
 if (isset($_POST['action'], $_POST['reservation_id'])) {
+
     $reservation_id = (int) $_POST['reservation_id'];
 
-    if ($_POST['action'] === 'accepter') {
-        $status = 'acceptee';
-    } elseif ($_POST['action'] === 'refuser') {
-        $status = 'refusee';
-    }
-
-    $update = mysqli_prepare(
+    // Récupérer availability_id
+    $get = mysqli_prepare(
         $conn,
-        "UPDATE reservations SET status = ? WHERE id = ? AND coach_id = ?"
+        "SELECT availability_id FROM reservations WHERE id = ? AND coach_id = ?"
     );
-    mysqli_stmt_bind_param($update, "sii", $status, $reservation_id, $coach_id);
-    mysqli_stmt_execute($update);
+    mysqli_stmt_bind_param($get, "ii", $reservation_id, $coach_id);
+    mysqli_stmt_execute($get);
+    $res = mysqli_stmt_get_result($get);
+    $row = mysqli_fetch_assoc($res);
+
+    if ($row) {
+        $availability_id = $row['availability_id'];
+
+        if ($_POST['action'] === 'accepter') {
+
+            // Accepter la réservation
+            $updateRes = mysqli_prepare(
+                $conn,
+                "UPDATE reservations SET status = 'acceptee' WHERE id = ?"
+            );
+            mysqli_stmt_bind_param($updateRes, "i", $reservation_id);
+            mysqli_stmt_execute($updateRes);
+
+            // Bloquer le créneau
+            $updateDispo = mysqli_prepare(
+                $conn,
+                "UPDATE disponibilites SET status = 'reserve' WHERE id = ?"
+            );
+            mysqli_stmt_bind_param($updateDispo, "i", $availability_id);
+            mysqli_stmt_execute($updateDispo);
+
+        } elseif ($_POST['action'] === 'refuser') {
+
+            $updateRes = mysqli_prepare(
+                $conn,
+                "UPDATE reservations SET status = 'refusee' WHERE id = ?"
+            );
+            mysqli_stmt_bind_param($updateRes, "i", $reservation_id);
+            mysqli_stmt_execute($updateRes);
+        }
+    }
 
     header("Location: reservations.php");
     exit;
 }
 
-
+// =====================
 // DEMANDES EN ATTENTE
-
+// =====================
 $sql_pending = "
     SELECT r.id, u.nom, u.prenom, d.date, d.heure_debut, d.heure_fin
     FROM reservations r
@@ -49,9 +80,9 @@ mysqli_stmt_bind_param($stmt, "i", $coach_id);
 mysqli_stmt_execute($stmt);
 $pending = mysqli_stmt_get_result($stmt);
 
-
+// =====================
 // SEANCES ACCEPTEES
-
+// =====================
 $sql_accepted = "
     SELECT u.nom, u.prenom, d.date, d.heure_debut, d.heure_fin
     FROM reservations r
@@ -83,7 +114,7 @@ $accepted = mysqli_stmt_get_result($stmt);
         Gestion des réservations
     </h1>
 
-    <!-- Demandes -->
+    <!-- ================= DEMANDES EN ATTENTE ================= -->
     <section class="bg-white rounded-xl shadow p-6 mb-10">
         <h2 class="text-xl font-semibold mb-4 text-gray-700">
             Demandes en attente
@@ -111,7 +142,7 @@ $accepted = mysqli_stmt_get_result($stmt);
                         <form method="POST">
                             <input type="hidden" name="reservation_id" value="<?= $row['id'] ?>">
                             <button name="action" value="accepter"
-                                class="bg-green-600 text-white px-3 py-1 rounded">
+                                class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded">
                                 Accepter
                             </button>
                         </form>
@@ -119,7 +150,7 @@ $accepted = mysqli_stmt_get_result($stmt);
                         <form method="POST">
                             <input type="hidden" name="reservation_id" value="<?= $row['id'] ?>">
                             <button name="action" value="refuser"
-                                class="bg-red-600 text-white px-3 py-1 rounded">
+                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded">
                                 Refuser
                             </button>
                         </form>
@@ -131,7 +162,7 @@ $accepted = mysqli_stmt_get_result($stmt);
         <?php endif; ?>
     </section>
 
-    <!-- PLANNING  -->
+    <!-- ================= SEANCES ACCEPTEES ================= -->
     <section class="bg-white rounded-xl shadow p-6">
         <h2 class="text-xl font-semibold mb-4 text-gray-700">
             Séances acceptées
@@ -160,6 +191,10 @@ $accepted = mysqli_stmt_get_result($stmt);
         </table>
         <?php endif; ?>
     </section>
+    <a href="dashbord.php"
+            class="block text-center text-gray-500 hover:text-purple-600 mt-2">
+                Retour au dashboard
+            </a>
 
 </div>
 

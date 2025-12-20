@@ -105,25 +105,6 @@ session_start();
         </div>
     </section>
 
-    <!--  SPORTS  -->
-
-    <section id="sports" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-12">Disciplines disponibles</h2>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            <?php
-            $sports = ['Football','Tennis','Natation','Athlétisme','Combat','Fitness'];
-            foreach ($sports as $sport):
-            ?>
-            <div class="bg-gray-50 p-6 rounded-2xl card-hover">
-                <i class="fas fa-dumbbell text-3xl text-purple-600 mb-3"></i>
-                <h3 class="font-semibold"><?= $sport ?></h3>
-            </div>
-            <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
 
     <!--  Partie des coaches -->
     <section id="coachs" class="py-20 bg-gray-100">
