@@ -10,9 +10,8 @@ if ($_SESSION['role'] !== 'coach') {
 
 $coach_id = $_SESSION['user_id'];
 
-// =====================
 // ACTION : accepter / refuser
-// =====================
+
 if (isset($_POST['action'], $_POST['reservation_id'])) {
 
     $reservation_id = (int) $_POST['reservation_id'];
@@ -63,9 +62,8 @@ if (isset($_POST['action'], $_POST['reservation_id'])) {
     exit;
 }
 
-// =====================
 // DEMANDES EN ATTENTE
-// =====================
+
 $sql_pending = "
     SELECT r.id, u.nom, u.prenom, d.date, d.heure_debut, d.heure_fin
     FROM reservations r
@@ -80,9 +78,8 @@ mysqli_stmt_bind_param($stmt, "i", $coach_id);
 mysqli_stmt_execute($stmt);
 $pending = mysqli_stmt_get_result($stmt);
 
-// =====================
 // SEANCES ACCEPTEES
-// =====================
+
 $sql_accepted = "
     SELECT u.nom, u.prenom, d.date, d.heure_debut, d.heure_fin
     FROM reservations r
