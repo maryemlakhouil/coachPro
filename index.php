@@ -106,42 +106,7 @@ session_start();
     </section>
 
 
-    <!--  Partie des coaches -->
-    <section id="coachs" class="py-20 bg-gray-100">
-    <div class="max-w-7xl mx-auto px-6">
-        <h2 class="text-4xl font-bold text-center mb-12">Nos coachs</h2>
-
-        <div class="grid md:grid-cols-3 gap-8">
-        <!-- Card -->
-        <div class="bg-white rounded-2xl shadow card-hover overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"
-                class="h-64 w-full object-cover">
-            <div class="p-6">
-            <h3 class="font-bold text-xl">Mohamed Alami</h3>
-            <p class="text-purple-600">Football & Fitness</p>
-            <button class="mt-4 w-full gradient-bg text-white py-3 rounded-lg">
-                Réserver
-            </button>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow card-hover overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"
-                class="h-64 w-full object-cover">
-            <div class="p-6">
-            <h3 class="font-bold text-xl">Mohamed Alami</h3>
-            <p class="text-purple-600">Football & Fitness</p>
-            <button class="mt-4 w-full gradient-bg text-white py-3 rounded-lg">
-                Réserver
-            </button>
-            </div>
-        </div>
-
-        <!-- dupliquer dynamiquement -->
-        </div>
-    </div>
-    </section>
-
+  
     <!-- ================= FOOTER ================= -->
     <footer class="bg-gray-900 text-white py-10 text-center">
     <p class="text-gray-400">© 2024 CoachPro — Plateforme de réservation sportive</p>
